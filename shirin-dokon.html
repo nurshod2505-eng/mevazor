@@ -1,0 +1,920 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mevazor — Tabiiy o'zbek mevalari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E4;
+    --cream-2:#F3E7D2;
+    --burgundy:#5C1F3D;
+    --burgundy-deep:#3E1329;
+    --saffron:#E3A83B;
+    --saffron-deep:#C7871F;
+    --indigo:#2B4570;
+    --charcoal:#241C1A;
+    --line: rgba(36,28,26,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+ 
+  /* ---- pattern divider (signature element) ---- */
+  .suzani-divider{
+    width:100%;
+    height:22px;
+    display:flex;
+    overflow:hidden;
+  }
+  .suzani-divider svg{ display:block; height:100%; width:auto; flex-shrink:0; }
+ 
+  /* ---- nav ---- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,243,228,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+  }
+  .logo{ font-size:1.35rem; color:var(--burgundy); display:flex; align-items:center; gap:10px;}
+  .logo svg{ width:30px; height:30px; }
+  nav ul{ list-style:none; display:flex; gap:32px; }
+  nav a{ text-decoration:none; color:var(--charcoal); font-weight:500; font-size:0.95rem; position:relative;}
+  nav a:hover{ color:var(--burgundy); }
+  .cart-btn{
+    background:var(--burgundy); color:var(--cream); border:none;
+    padding:10px 18px; border-radius:100px; font-weight:600; cursor:pointer;
+    font-family:'Inter',sans-serif; font-size:0.9rem;
+    display:flex; align-items:center; gap:8px;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .cart-btn:hover{ background:var(--burgundy-deep); transform:translateY(-1px); }
+  .cart-count{
+    background:var(--saffron); color:var(--burgundy-deep); font-weight:700;
+    border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center;
+    font-size:0.72rem;
+  }
+ 
+  /* ---- hero ---- */
+  .hero{
+    max-width:1180px; margin:0 auto;
+    padding:72px 28px 60px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px;
+    align-items:center;
+  }
+  .eyebrow{
+    color:var(--saffron-deep); font-weight:700; text-transform:uppercase;
+    letter-spacing:0.14em; font-size:0.78rem; margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.6vw, 3.6rem);
+    color:var(--burgundy-deep);
+    line-height:1.06;
+    margin-bottom:22px;
+  }
+  .hero p{
+    font-size:1.08rem; color:#4a3a37; max-width:46ch; margin-bottom:30px;
+  }
+  .hero-cta{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--saffron); color:var(--burgundy-deep); border:none;
+    padding:15px 28px; border-radius:100px; font-weight:700; cursor:pointer;
+    font-family:'Inter',sans-serif; font-size:0.98rem;
+    transition:transform .15s ease, box-shadow .2s ease;
+    box-shadow:0 6px 0 var(--saffron-deep);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-primary:active{ transform:translateY(2px); box-shadow:0 3px 0 var(--saffron-deep); }
+  .btn-ghost{
+    background:transparent; color:var(--burgundy); border:1.5px solid var(--burgundy);
+    padding:14px 26px; border-radius:100px; font-weight:600; cursor:pointer;
+    font-family:'Inter',sans-serif; font-size:0.98rem;
+  }
+  .btn-ghost:hover{ background:var(--burgundy); color:var(--cream); }
+ 
+  .hero-art{ position:relative; display:flex; align-items:center; justify-content:center; }
+  .hero-art svg{ width:100%; max-width:400px; height:auto; animation: float 5s ease-in-out infinite; }
+  @keyframes float{ 0%,100%{ transform:translateY(0px) } 50%{ transform:translateY(-10px) } }
+ 
+  /* ---- section shells ---- */
+  section{ max-width:1180px; margin:0 auto; padding:64px 28px; }
+  .section-head{ margin-bottom:38px; max-width:60ch; }
+  .section-head .eyebrow{ margin-bottom:10px; }
+  .section-head h2{ font-size:clamp(1.8rem, 3vw, 2.4rem); color:var(--burgundy-deep); }
+  .section-head p{ color:#5a4744; margin-top:10px; font-size:1rem; }
+ 
+  /* ---- product grid ---- */
+  .grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;
+  }
+  .card{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px;
+    display:flex; flex-direction:column; gap:14px;
+    transition:transform .2s ease, box-shadow .2s ease;
+    position:relative;
+  }
+  .card:hover{ transform:translateY(-5px); box-shadow:0 14px 28px rgba(92,31,61,0.13); }
+  .card-icon{
+    width:100%; height:140px; border-radius:12px;
+    overflow:hidden;
+    background:var(--cream);
+  }
+  .card-icon img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .card h3{ font-size:1.15rem; color:var(--burgundy-deep); }
+  .card .desc{ font-size:0.88rem; color:#5a4744; flex-grow:1; }
+  .card .row{ display:flex; align-items:center; justify-content:space-between; margin-top:4px; }
+  .price{ font-size:1.05rem; font-weight:700; color:var(--indigo); }
+  .add-btn{
+    background:var(--burgundy); color:var(--cream); border:none;
+    width:38px; height:38px; border-radius:50%; cursor:pointer;
+    font-size:1.2rem; display:flex; align-items:center; justify-content:center;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .add-btn:hover{ background:var(--saffron-deep); }
+  .add-btn:active{ transform:scale(0.9); }
+ 
+  /* ---- about / story ---- */
+  .story{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px; align-items:center;
+    background:var(--burgundy-deep); color:var(--cream);
+    border-radius:24px; padding:56px; margin:0 auto; max-width:1180px;
+  }
+  .story h2{ color:var(--saffron); font-size:clamp(1.8rem,3vw,2.3rem); margin-bottom:18px;}
+  .story p{ color:#e9dcd3; margin-bottom:16px; font-size:1rem; }
+  .story-art svg{ width:100%; height:auto; }
+ 
+  /* ---- process ---- */
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .step{ padding:26px; border-radius:16px; background:var(--cream-2); border:1px solid var(--line); }
+  .step .label{ font-family:'IBM Plex Mono',monospace; color:var(--saffron-deep); font-weight:600; font-size:0.85rem; margin-bottom:12px; display:block;}
+  .step h3{ font-size:1.1rem; margin-bottom:8px; color:var(--burgundy-deep); }
+  .step p{ font-size:0.9rem; color:#5a4744; }
+ 
+  /* ---- footer ---- */
+  footer{
+    background:var(--charcoal); color:#cbb9ae;
+    padding:52px 28px 30px;
+  }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; }
+  .footer-inner h3{ color:var(--cream); font-size:1.2rem; margin-bottom:14px; }
+  .footer-inner p{ font-size:0.9rem; margin-bottom:14px; max-width:34ch; }
+  .footer-inner ul{ list-style:none; }
+  .footer-inner li{ margin-bottom:10px; font-size:0.9rem; }
+  .footer-bottom{
+    max-width:1180px; margin:36px auto 0; padding-top:22px; border-top:1px solid rgba(255,255,255,0.1);
+    display:flex; justify-content:space-between; font-size:0.82rem; color:#8a7a72; flex-wrap:wrap; gap:10px;
+  }
+ 
+  /* ---- toast ---- */
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(120%);
+    background:var(--burgundy-deep); color:var(--cream); padding:14px 24px; border-radius:100px;
+    font-weight:600; font-size:0.92rem; box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    transition:transform .3s ease; z-index:100;
+  }
+  .toast.show{ transform:translateX(-50%) translateY(0); }
+ 
+  .hamburger-btn{
+    display:none;
+    background:transparent; border:1px solid var(--line); color:var(--burgundy-deep);
+    width:38px; height:38px; border-radius:10px; cursor:pointer; font-size:1.1rem;
+    margin-left:10px; align-items:center; justify-content:center;
+  }
+  .mobile-menu{
+    display:none;
+    flex-direction:column;
+    background:var(--cream);
+    border-top:1px solid var(--line);
+    padding:10px 20px 16px;
+  }
+  .mobile-menu.show{ display:flex; }
+  .mobile-menu a{
+    text-decoration:none; color:var(--charcoal); font-weight:500;
+    padding:13px 6px; border-bottom:1px solid var(--line); font-size:0.98rem;
+  }
+  .mobile-menu a:last-child{ border-bottom:none; }
+ 
+  @media (max-width: 880px){
+    .hero{ grid-template-columns:1fr; padding-top:40px; }
+    .grid{ grid-template-columns:repeat(2,1fr); }
+    .story{ grid-template-columns:1fr; padding:36px 24px; }
+    .steps{ grid-template-columns:1fr; }
+    .footer-inner{ grid-template-columns:1fr; }
+    nav ul{ display:none; }
+    .hamburger-btn{ display:flex; }
+  }
+  @media (max-width: 560px){
+    .nav-inner{ padding:14px 16px; }
+    .logo{ font-size:1.15rem; gap:7px; }
+    .logo svg{ width:26px; height:26px; }
+    .cart-btn{ padding:9px 13px; font-size:0.85rem; }
+    .admin-btn{ width:34px; height:34px; margin-right:6px; }
+    section{ padding:44px 18px; }
+    .hero{ padding:32px 18px 40px; }
+    .hero p{ font-size:1rem; }
+    .hero-cta{ flex-direction:column; }
+    .hero-cta button{ width:100%; }
+    .grid{ grid-template-columns:1fr; gap:16px; }
+    .card{ padding:18px; }
+    .story{ padding:28px 18px; border-radius:18px; }
+    .modal-box{ padding:22px; max-width:calc(100vw - 32px); }
+    .admin-panel{ padding:18px; }
+    .admin-panel .form-row{ grid-template-columns:1fr; }
+    .cart-item{ flex-wrap:wrap; }
+    .footer-inner{ gap:28px; }
+    .footer-bottom{ flex-direction:column; align-items:flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-art svg{ animation:none; }
+    *{ transition:none !important; }
+  }
+ 
+  /* ---- admin ---- */
+  .admin-btn{
+    background:transparent; border:1px solid var(--line); color:var(--charcoal);
+    width:38px; height:38px; border-radius:50%; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-size:1rem;
+    margin-right:10px; transition:background .2s ease;
+  }
+  .admin-btn:hover{ background:var(--cream-2); }
+  .admin-btn.active{ background:var(--saffron); border-color:var(--saffron); }
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(36,28,26,0.55);
+    display:none; align-items:center; justify-content:center; z-index:200; padding:20px;
+  }
+  .modal-overlay.show{ display:flex; }
+  .modal-box{
+    background:var(--cream); border-radius:18px; padding:32px; max-width:400px; width:100%;
+    box-shadow:0 24px 48px rgba(0,0,0,0.3);
+  }
+  .modal-box h3{ color:var(--burgundy-deep); margin-bottom:16px; font-size:1.3rem; }
+  .modal-box input{
+    width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px;
+    margin-bottom:12px; font-family:'Inter',sans-serif; font-size:0.95rem; background:#fff;
+  }
+  .modal-box label{ font-size:0.85rem; color:#5a4744; margin-bottom:6px; display:block; font-weight:600;}
+  .modal-actions{ display:flex; gap:10px; margin-top:10px; }
+  .modal-actions .btn-primary, .modal-actions .btn-ghost{ padding:11px 20px; font-size:0.9rem; flex:1; }
+  .modal-error{ color:#a4243b; font-size:0.85rem; margin-top:-4px; margin-bottom:10px; display:none; }
+  .admin-panel{
+    background:var(--cream-2); border:1.5px dashed var(--saffron-deep); border-radius:18px;
+    padding:24px; margin-top:24px; display:none;
+  }
+  .admin-panel.show{ display:block; }
+  .admin-panel h3{ color:var(--burgundy-deep); font-size:1.1rem; margin-bottom:14px; }
+  .admin-panel .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+  .admin-panel .form-row.full{ grid-template-columns:1fr; }
+  .admin-panel input{
+    width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:10px;
+    font-family:'Inter',sans-serif; font-size:0.9rem; background:#fff;
+  }
+  .admin-exit{ background:none; border:none; color:#a4243b; font-size:0.82rem; cursor:pointer; text-decoration:underline; margin-top:4px; }
+  .card.admin-card{ position:relative; }
+  .card-delete{
+    position:absolute; top:14px; right:14px; background:rgba(164,36,59,0.9); color:#fff; border:none;
+    width:26px; height:26px; border-radius:50%; cursor:pointer; font-size:0.85rem; line-height:1;
+    display:flex; align-items:center; justify-content:center; z-index:2;
+  }
+ 
+  /* ---- cart & checkout ---- */
+  .cart-box{ max-width:440px; }
+  .cart-items{ max-height:280px; overflow-y:auto; margin-bottom:16px; }
+  .cart-item{
+    display:flex; align-items:center; gap:12px; padding:10px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .cart-item:last-child{ border-bottom:none; }
+  .cart-item-info{ flex-grow:1; }
+  .cart-item-info .cname{ font-weight:600; color:var(--burgundy-deep); font-size:0.95rem; }
+  .cart-item-info .cprice{ font-size:0.82rem; color:#5a4744; }
+  .qty-control{ display:flex; align-items:center; gap:8px; }
+  .qty-control button{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--line); background:#fff;
+    cursor:pointer; font-size:0.9rem; display:flex; align-items:center; justify-content:center;
+  }
+  .qty-control button:hover{ background:var(--cream-2); }
+  .cart-remove{
+    background:none; border:none; color:#a4243b; font-size:1rem; cursor:pointer; padding:4px;
+  }
+  .cart-empty{ text-align:center; color:#8a7a72; padding:24px 0; font-size:0.95rem; }
+  .cart-total{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:14px; border-top:2px solid var(--line); margin-bottom:16px;
+    font-weight:700; font-size:1.1rem; color:var(--burgundy-deep);
+  }
+  .checkout-form label{ font-size:0.85rem; color:#5a4744; margin-bottom:6px; display:block; font-weight:600; }
+  .checkout-form input, .checkout-form textarea{
+    width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px;
+    margin-bottom:12px; font-family:'Inter',sans-serif; font-size:0.95rem; background:#fff; resize:vertical;
+  }
+  .back-link{ background:none; border:none; color:var(--burgundy); font-size:0.85rem; cursor:pointer; margin-bottom:14px; text-decoration:underline; }
+</style>
+</head>
+<body>
+ 
+<header>
+  <div class="nav-inner">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="22" r="13" fill="#5C1F3D"/><path d="M20 9 C22 5 27 4 30 6" stroke="#2B4570" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M8 22 A12 12 0 0 1 20 9" stroke="#E3A83B" stroke-width="2" fill="none" opacity="0.6"/></svg>
+      Mevazor
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#mahsulot">Mahsulotlar</a></li>
+        <li><a href="#hikoya">Hikoyamiz</a></li>
+        <li><a href="#jarayon">Qanday tayyorlanadi</a></li>
+        <li><a href="#footer">Aloqa</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex; align-items:center;">
+      <button class="admin-btn" id="adminBtn" onclick="openAdminModal()" aria-label="Admin" title="Admin">⚙</button>
+      <button class="cart-btn" onclick="openCartModal()">
+        Savat <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menyu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#mahsulot" onclick="closeMobileMenu()">Mahsulotlar</a>
+    <a href="#hikoya" onclick="closeMobileMenu()">Hikoyamiz</a>
+    <a href="#jarayon" onclick="closeMobileMenu()">Qanday tayyorlanadi</a>
+    <a href="#footer" onclick="closeMobileMenu()">Aloqa</a>
+  </div>
+</header>
+ 
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-box cart-box">
+    <div id="cartView">
+      <h3>Savat</h3>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total" id="cartTotal" style="display:none;">
+        <span>Jami:</span>
+        <span id="cartTotalAmount">0 so'm</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeCartModal()">Yopish</button>
+        <button class="btn-primary" id="checkoutStartBtn" onclick="showCheckoutForm()">Buyurtma berish</button>
+      </div>
+    </div>
+    <div id="checkoutView" style="display:none;" class="checkout-form">
+      <button class="back-link" onclick="showCartView()">← Savatga qaytish</button>
+      <h3>Buyurtmani rasmiylashtirish</h3>
+      <label for="custName">Ismingiz</label>
+      <input type="text" id="custName" placeholder="Ismingizni kiriting">
+      <label for="custPhone">Telefon raqamingiz</label>
+      <input type="text" id="custPhone" placeholder="+998 90 123 45 67">
+      <label for="custAddress">Yetkazib berish manzili</label>
+      <textarea id="custAddress" rows="2" placeholder="Shahar, tuman, ko'cha"></textarea>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="showCartView()">Orqaga</button>
+        <button class="btn-primary" onclick="submitOrder()">Telegram orqali yuborish</button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box">
+    <h3>Admin kirish</h3>
+    <label for="adminPass">Parol</label>
+    <input type="password" id="adminPass" placeholder="Parolni kiriting" onkeydown="if(event.key==='Enter') checkAdminPassword()">
+    <div class="modal-error" id="adminError">Parol noto'g'ri.</div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeAdminModal()">Bekor qilish</button>
+      <button class="btn-primary" onclick="checkAdminPassword()">Kirish</button>
+    </div>
+  </div>
+</div>
+ 
+<div class="suzani-divider" id="topPattern"></div>
+ 
+<section class="hero">
+  <div>
+    <span class="eyebrow">Samarqand bog'laridan</span>
+    <h1>Har bir meva — quyosh nafasi.</h1>
+    <p>Anor, uzum, o'rik va boshqa mavsumiy mevalarimiz to'g'ridan-to'g'ri bog'lardan, hosil pishgan kunning ertasiga qo'lingizga yetib boradi. Kimyoviy ishlovsiz, faqat quyosh va tuproq mehnati.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('mahsulot').scrollIntoView()">Mahsulotlarni ko'rish</button>
+      <button class="btn-ghost" onclick="document.getElementById('hikoya').scrollIntoView()">Hikoyamizni o'qish</button>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="170" fill="#F3E7D2"/>
+      <path d="M160 100 C150 80 170 60 200 65 C230 60 250 80 240 100 Z" fill="#2B4570"/>
+      <path d="M200 110 C270 110 300 170 300 220 C300 280 255 320 200 320 C145 320 100 280 100 220 C100 170 130 110 200 110 Z" fill="#5C1F3D"/>
+      <path d="M200 110 L200 320 M140 150 L260 290 M260 150 L140 290" stroke="#E3A83B" stroke-width="1.5" opacity="0.35"/>
+      <circle cx="170" cy="190" r="9" fill="#E3A83B"/>
+      <circle cx="230" cy="190" r="9" fill="#E3A83B"/>
+      <circle cx="200" cy="230" r="9" fill="#E3A83B"/>
+      <circle cx="165" cy="250" r="9" fill="#E3A83B"/>
+      <circle cx="235" cy="250" r="9" fill="#E3A83B"/>
+      <circle cx="200" cy="170" r="9" fill="#E3A83B"/>
+    </svg>
+  </div>
+</section>
+ 
+<section id="mahsulot">
+  <div class="section-head">
+    <span class="eyebrow">Mevalar</span>
+    <h2>Bugungi hosil</h2>
+    <p>Har kuni bog'dan terib olinadigan olti xil mavsumiy meva. Narxlar 1 kilogramm uchun ko'rsatilgan.</p>
+  </div>
+  <div class="grid" id="productGrid"></div>
+ 
+  <div class="admin-panel" id="adminPanel">
+    <h3>🔓 Admin: Yangi mahsulot qo'shish</h3>
+    <div class="form-row">
+      <input type="text" id="newName" placeholder="Meva nomi (masalan: Nok)">
+      <input type="text" id="newPrice" placeholder="Narxi (masalan: 20 000)">
+    </div>
+    <div class="form-row full">
+      <input type="text" id="newDesc" placeholder="Qisqacha tavsif">
+    </div>
+    <div class="form-row full">
+      <input type="text" id="newImg" placeholder="Rasm URL manzili (https://...)">
+    </div>
+    <button class="btn-primary" style="width:100%; margin-top:4px;" onclick="addProduct()">Mahsulot qo'shish</button>
+ 
+    <div style="margin-top:22px; padding-top:22px; border-top:1px dashed var(--saffron-deep);">
+      <h3>📩 Telegram sozlamalari</h3>
+      <p style="font-size:0.85rem; color:#5a4744; margin-bottom:12px;">Bot TOKEN'ni kiriting va tugmani bosing — Chat ID avtomatik topiladi.</p>
+      <div class="form-row full">
+        <input type="text" id="tgTokenInput" placeholder="Bot TOKEN (BotFather'dan olingan)">
+      </div>
+      <button class="btn-ghost" style="width:100%;" onclick="autoDetectChatId()">Ulash va Chat ID topish</button>
+      <p id="tgStatus" style="font-size:0.85rem; margin-top:10px; color:#5a4744;"></p>
+    </div>
+ 
+    <button class="admin-exit" onclick="adminLogout()">Admin rejimidan chiqish</button>
+  </div>
+</section>
+ 
+<div class="suzani-divider"></div>
+ 
+<section id="hikoya">
+  <div class="story">
+    <div class="story-art">
+      <svg viewBox="0 0 300 300" fill="none">
+        <rect x="20" y="20" width="260" height="260" rx="20" stroke="#E3A83B" stroke-width="3"/>
+        <circle cx="150" cy="150" r="90" fill="#E3A83B" opacity="0.15"/>
+        <path d="M90 180 Q150 90 210 180" stroke="#E3A83B" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="90" cy="180" r="10" fill="#E3A83B"/>
+        <circle cx="210" cy="180" r="10" fill="#E3A83B"/>
+        <circle cx="150" cy="120" r="12" fill="#FBF3E4"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow" style="color:#E3A83B">1994-yildan buyon</span>
+      <h2>Bobomning bog'idan boshlangan</h2>
+      <p>Mevazor — kichik oilaviy bog' sifatida boshlangan, bugungi kunda Samarqand fermerlari bilan hamkorlikda ishlaydigan yetkazib berish xizmatiga aylandi. Har bir daraxt g'amxo'rlik bilan parvarish qilinadi, hech qanday kimyoviy tezlatuvchisiz.</p>
+      <p>Biz uchun meva shunchaki oziq-ovqat emas — u quyosh, tuproq va sabrning mevasi.</p>
+    </div>
+  </div>
+</section>
+ 
+<section id="jarayon">
+  <div class="section-head">
+    <span class="eyebrow">Bog'dan dasturxoningizga</span>
+    <h2>Qanday yetkazib beramiz</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="label mono">ERTALAB</span>
+      <h3>Hosil terib olinadi</h3>
+      <p>Har kuni tongda bog'dan yetilgan mevalar qo'lda, ehtiyotkorlik bilan terib olinadi.</p>
+    </div>
+    <div class="step">
+      <span class="label mono">TUSHDA</span>
+      <h3>Saralanadi va qadoqlanadi</h3>
+      <p>Har bir meva sifat bo'yicha tekshirilib, yumshoq quticha va tolali qadoqqa joylanadi.</p>
+    </div>
+    <div class="step">
+      <span class="label mono">KECHQURUN</span>
+      <h3>Yangi holda yetkaziladi</h3>
+      <p>Kun oxirigacha buyurtmalar shahar bo'ylab, terilgan kunning o'zida yetkazib beriladi.</p>
+    </div>
+  </div>
+</section>
+ 
+<div class="toast" id="toast">Savatga qo'shildi ✓</div>
+ 
+<footer id="footer">
+  <div class="footer-inner">
+    <div>
+      <h3>Mevazor</h3>
+      <p>Tabiiy o'zbek mevalari — bog'dan to'g'ridan-to'g'ri dasturxoningizga. Samarqand bo'ylab yetkazib berish mavjud.</p>
+    </div>
+    <div>
+      <h3>Aloqa</h3>
+      <ul>
+        <li>Tel: +998 95 162 81 71</li>
+        <li>Telegram: @mevazor_uz</li>
+        <li>Samarqand, bog'ibaland mahallasi</li>
+        <li>Har kuni 8:00–20:00</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Havolalar</h3>
+      <ul>
+        <li><a href="#mahsulot" style="color:inherit; text-decoration:none;">Mahsulotlar</a></li>
+        <li><a href="#hikoya" style="color:inherit; text-decoration:none;">Hikoyamiz</a></li>
+        <li><a href="#jarayon" style="color:inherit; text-decoration:none;">Ustaxona</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Mevazor. Barcha huquqlar himoyalangan.</span>
+    <span>Bog'dan terilgan, mehr bilan yetkazilgan.</span>
+  </div>
+</footer>
+ 
+<script>
+  // ---- suzani pattern divider (signature element), generated once ----
+  function suzaniTile(color){
+    return `<svg width="60" height="22" viewBox="0 0 60 22" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="10" cy="11" r="6" fill="${color}" opacity="0.85"/>
+      <path d="M20 11 Q30 -2 40 11 Q30 24 20 11 Z" fill="${color}" opacity="0.6"/>
+      <circle cx="50" cy="11" r="4" fill="${color}" opacity="0.9"/>
+    </svg>`;
+  }
+  document.querySelectorAll('.suzani-divider').forEach((el, i)=>{
+    const color = i % 2 === 0 ? '#5C1F3D' : '#2B4570';
+    el.style.background = '#E3A83B';
+    let html = '';
+    for(let j=0;j<40;j++){ html += suzaniTile(color); }
+    el.innerHTML = html;
+  });
+ 
+  // ---- product data ----
+  const defaultProducts = [
+    { name:"Anor", desc:"Shirin-nordon, qip-qizil donalari bilan Samarqand anori.", price:"32 000", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Pomegranate_fruit_-_whole_and_piece_with_arils.jpg?width=400" },
+    { name:"Uzum", desc:"Husayni navli, mayin va bal kabi shirin uzum.", price:"28 000", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Fresh_purple_grapes.jpg?width=400" },
+    { name:"O'rik", desc:"Farg'ona vodiysining quyoshli, asalday shirin o'rigi.", price:"26 000", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Apricots.jpg?width=400" },
+    { name:"Anjir", desc:"Bal kabi shirin, ichi pushti rangli yangi anjir.", price:"34 000", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Fig_%28Ficus_carica%29_fruits.jpg?width=400" },
+    { name:"Olma", desc:"Qarshi bog'laridan, shirador va sersuv qizil olma.", price:"16 000", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Red_Apple.jpg?width=400" },
+    { name:"Shaftoli", desc:"Momiqday yumshoq, quyuq shirin sharbatli shaftoli.", price:"24 000", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Peach_%28Aarhoo%29.JPG?width=400" },
+  ];
+ 
+  // ---- ADMIN PASSWORD: change this to your own secret before publishing the site ----
+  const ADMIN_PASSWORD = "mevazor2026";
+ 
+  let products = [];
+  try{
+    const saved = localStorage.getItem('mevazor_products');
+    products = saved ? JSON.parse(saved) : defaultProducts.slice();
+  }catch(e){
+    products = defaultProducts.slice();
+  }
+ 
+  let isAdmin = false;
+  try{ isAdmin = localStorage.getItem('mevazor_is_admin') === 'true'; }catch(e){}
+ 
+  const grid = document.getElementById('productGrid');
+  let cart = [];
+  try{
+    const savedCart = localStorage.getItem('mevazor_cart');
+    cart = savedCart ? JSON.parse(savedCart) : [];
+  }catch(e){ cart = []; }
+ 
+  const SHOP_WHATSAPP_NUMBER = "998901234567"; // +998 90 123 45 67, wa.me formatida
+ 
+  // ---- TELEGRAM: admin panelidan "Telegram sozlamalari" orqali sozlanadi ----
+  function getTelegramConfig(){
+    let token = "", chatId = "";
+    try{
+      token = localStorage.getItem('mevazor_tg_token') || "";
+      chatId = localStorage.getItem('mevazor_tg_chatid') || "";
+    }catch(e){}
+    return { token, chatId };
+  }
+ 
+  function sendTelegramNotification(message){
+    const { token, chatId } = getTelegramConfig();
+    if(!token || !chatId){
+      return false; // sozlanmagan
+    }
+    const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
+    try{
+      fetch(url, { method: 'GET', mode: 'no-cors' }).catch(()=>{});
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+ 
+  async function autoDetectChatId(){
+    const token = document.getElementById('tgTokenInput').value.trim();
+    const statusEl = document.getElementById('tgStatus');
+    if(!token){
+      statusEl.textContent = "Iltimos, avval Bot TOKEN'ni kiriting.";
+      statusEl.style.color = '#a4243b';
+      return;
+    }
+    statusEl.textContent = "Qidirilmoqda... botga bironta xabar yozganingizga ishonch hosil qiling.";
+    statusEl.style.color = '#5a4744';
+    try{
+      const res = await fetch(`https://api.telegram.org/bot${token}/getUpdates`);
+      const data = await res.json();
+      if(!data.ok){
+        statusEl.textContent = "Xato: TOKEN noto'g'ri bo'lishi mumkin.";
+        statusEl.style.color = '#a4243b';
+        return;
+      }
+      if(!data.result || data.result.length === 0){
+        statusEl.textContent = "Hech narsa topilmadi. Avval botga Telegram'da bironta xabar yuboring (masalan 'salom'), so'ng qayta bosing.";
+        statusEl.style.color = '#a4243b';
+        return;
+      }
+      const lastUpdate = data.result[data.result.length - 1];
+      const chatId = lastUpdate.message?.chat?.id || lastUpdate.channel_post?.chat?.id;
+      if(!chatId){
+        statusEl.textContent = "Chat ID topilmadi. Qayta urinib ko'ring.";
+        statusEl.style.color = '#a4243b';
+        return;
+      }
+      try{
+        localStorage.setItem('mevazor_tg_token', token);
+        localStorage.setItem('mevazor_tg_chatid', String(chatId));
+      }catch(e){}
+      statusEl.textContent = `✓ Ulandi! Chat ID: ${chatId}. Endi buyurtmalar shu chatga keladi.`;
+      statusEl.style.color = '#1e7d3c';
+      showToast("Telegram muvaffaqiyatli ulandi ✓");
+    }catch(e){
+      statusEl.textContent = "Xatolik yuz berdi. Internetni tekshirib qayta urinib ko'ring.";
+      statusEl.style.color = '#a4243b';
+    }
+  }
+ 
+  function saveProducts(){
+    try{ localStorage.setItem('mevazor_products', JSON.stringify(products)); }catch(e){}
+  }
+  function saveCart(){
+    try{ localStorage.setItem('mevazor_cart', JSON.stringify(cart)); }catch(e){}
+  }
+ 
+  function priceToNumber(priceStr){
+    return parseInt(String(priceStr).replace(/[^\d]/g, ''), 10) || 0;
+  }
+ 
+  function updateCartCount(){
+    const total = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cartCount').textContent = total;
+  }
+ 
+  function renderProducts(){
+    grid.innerHTML = '';
+    products.forEach((p, idx)=>{
+      const card = document.createElement('div');
+      card.className = isAdmin ? 'card admin-card' : 'card';
+      card.innerHTML = `
+        ${isAdmin ? `<button class="card-delete" title="O'chirish" onclick="deleteProduct(${idx})">✕</button>` : ''}
+        <div class="card-icon"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg, var(--saffron), var(--saffron-deep))'; this.remove();"></div>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="row">
+          <span class="price mono">${p.price} so'm</span>
+          <button class="add-btn" aria-label="Savatga qo'shish" onclick="addToCart(${idx})">+</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+  renderProducts();
+  updateCartCount();
+ 
+  function updateAdminUI(){
+    document.getElementById('adminPanel').classList.toggle('show', isAdmin);
+    document.getElementById('adminBtn').classList.toggle('active', isAdmin);
+    renderProducts();
+    if(isAdmin){
+      const { token, chatId } = getTelegramConfig();
+      const statusEl = document.getElementById('tgStatus');
+      if(token && chatId){
+        document.getElementById('tgTokenInput').value = token;
+        statusEl.textContent = `✓ Ulangan. Chat ID: ${chatId}`;
+        statusEl.style.color = '#1e7d3c';
+      }
+    }
+  }
+  updateAdminUI();
+ 
+  function openAdminModal(){
+    if(isAdmin){
+      document.getElementById('mahsulot').scrollIntoView();
+      return;
+    }
+    document.getElementById('adminModal').classList.add('show');
+    document.getElementById('adminError').style.display = 'none';
+    document.getElementById('adminPass').value = '';
+    setTimeout(()=> document.getElementById('adminPass').focus(), 50);
+  }
+  function closeAdminModal(){
+    document.getElementById('adminModal').classList.remove('show');
+  }
+  function checkAdminPassword(){
+    const val = document.getElementById('adminPass').value;
+    if(val === ADMIN_PASSWORD){
+      isAdmin = true;
+      try{ localStorage.setItem('mevazor_is_admin', 'true'); }catch(e){}
+      closeAdminModal();
+      updateAdminUI();
+      showToast('Admin sifatida kirdingiz ✓');
+    } else {
+      document.getElementById('adminError').style.display = 'block';
+    }
+  }
+  function adminLogout(){
+    isAdmin = false;
+    try{ localStorage.setItem('mevazor_is_admin', 'false'); }catch(e){}
+    updateAdminUI();
+    showToast("Admin rejimidan chiqildi");
+  }
+ 
+  function addProduct(){
+    const name = document.getElementById('newName').value.trim();
+    const price = document.getElementById('newPrice').value.trim();
+    const desc = document.getElementById('newDesc').value.trim() || "Yangi, tabiiy meva.";
+    const img = document.getElementById('newImg').value.trim() || "";
+    if(!name || !price){
+      showToast("Nomi va narxini kiriting");
+      return;
+    }
+    products.push({ name, price, desc, img });
+    saveProducts();
+    renderProducts();
+    document.getElementById('newName').value = '';
+    document.getElementById('newPrice').value = '';
+    document.getElementById('newDesc').value = '';
+    document.getElementById('newImg').value = '';
+    showToast(`${name} qo'shildi ✓`);
+  }
+ 
+  function deleteProduct(idx){
+    const removed = products[idx];
+    products.splice(idx, 1);
+    saveProducts();
+    renderProducts();
+    showToast(`${removed.name} o'chirildi`);
+  }
+ 
+  function addToCart(idx){
+    const p = products[idx];
+    const existing = cart.find(item => item.name === p.name);
+    if(existing){
+      existing.qty++;
+    } else {
+      cart.push({ name: p.name, price: p.price, qty: 1 });
+    }
+    saveCart();
+    updateCartCount();
+    showToast(`${p.name} savatga qo'shildi ✓`);
+  }
+ 
+  function changeQty(idx, delta){
+    cart[idx].qty += delta;
+    if(cart[idx].qty <= 0){ cart.splice(idx, 1); }
+    saveCart();
+    updateCartCount();
+    renderCart();
+  }
+ 
+  function removeCartItem(idx){
+    cart.splice(idx, 1);
+    saveCart();
+    updateCartCount();
+    renderCart();
+  }
+ 
+  function renderCart(){
+    const cartItemsEl = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutStartBtn');
+    if(cart.length === 0){
+      cartItemsEl.innerHTML = `<div class="cart-empty">Savat bo'sh — biror meva tanlang 🍇</div>`;
+      totalEl.style.display = 'none';
+      checkoutBtn.style.display = 'none';
+      return;
+    }
+    checkoutBtn.style.display = 'inline-block';
+    totalEl.style.display = 'flex';
+    let total = 0;
+    cartItemsEl.innerHTML = cart.map((item, idx)=>{
+      const lineTotal = priceToNumber(item.price) * item.qty;
+      total += lineTotal;
+      return `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cname">${item.name}</div>
+            <div class="cprice">${item.price} so'm / kg</div>
+          </div>
+          <div class="qty-control">
+            <button onclick="changeQty(${idx}, -1)">−</button>
+            <span class="mono">${item.qty}</span>
+            <button onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+          <button class="cart-remove" onclick="removeCartItem(${idx})" title="O'chirish">✕</button>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('cartTotalAmount').textContent = total.toLocaleString('ru-RU') + " so'm";
+  }
+ 
+  function openCartModal(){
+    renderCart();
+    showCartView();
+    document.getElementById('cartModal').classList.add('show');
+  }
+  function closeCartModal(){
+    document.getElementById('cartModal').classList.remove('show');
+  }
+  function showCartView(){
+    document.getElementById('cartView').style.display = 'block';
+    document.getElementById('checkoutView').style.display = 'none';
+  }
+  function showCheckoutForm(){
+    if(cart.length === 0) return;
+    document.getElementById('cartView').style.display = 'none';
+    document.getElementById('checkoutView').style.display = 'block';
+  }
+ 
+  function submitOrder(){
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    if(!name || !phone || !address){
+      showToast("Barcha maydonlarni to'ldiring");
+      return;
+    }
+    let total = 0;
+    const lines = cart.map(item => {
+      const lineTotal = priceToNumber(item.price) * item.qty;
+      total += lineTotal;
+      return `${item.name} — ${item.qty} kg x ${item.price} so'm = ${lineTotal.toLocaleString('ru-RU')} so'm`;
+    });
+    const message = [
+      `🍇 Yangi buyurtma — Mevazor`,
+      ``,
+      `Mijoz: ${name}`,
+      `Telefon: ${phone}`,
+      `Manzil: ${address}`,
+      ``,
+      `Buyurtma:`,
+      ...lines,
+      ``,
+      `Jami: ${total.toLocaleString('ru-RU')} so'm`
+    ].join('\n');
+    const sent = sendTelegramNotification(message);
+    cart = [];
+    saveCart();
+    updateCartCount();
+    closeCartModal();
+    if(sent){
+      showToast("Buyurtmangiz qabul qilindi ✓");
+    } else {
+      showToast("Diqqat: Telegram bot hali sozlanmagan — admin bilan bog'laning");
+    }
+  }
+ 
+  let toastTimer;
+  function showToast(msg){
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toast.classList.remove('show'), 2200);
+  }
+ 
+  function toggleMobileMenu(){
+    document.getElementById('mobileMenu').classList.toggle('show');
+  }
+  function closeMobileMenu(){
+    document.getElementById('mobileMenu').classList.remove('show');
+  }
+</script>
+ 
+</body>
+</html>
